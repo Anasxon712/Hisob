@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hisob Fani — Prof. Platformasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: rgba(255,255,255,0.08);
+  --accent: #6c63ff;
+  --accent2: #ff6584;
+  --gold: #f4c542;
+  --text: #e8e8f0;
+  --muted: #8888aa;
+  --success: #4ade80;
+  --danger: #f87171;
+}
+ 
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+ 
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+ 
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+ 
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-links { display:flex; gap:1.5rem; list-style:none; }
+.nav-links a {
+  color: var(--muted); text-decoration:none; font-size:.9rem; font-weight:500;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-right { display:flex; gap:.8rem; align-items:center; }
+.btn { padding:.5rem 1.2rem; border:none; border-radius:8px; cursor:pointer; font-family:inherit; font-weight:600; font-size:.85rem; transition:all .2s; }
+.btn-ghost { background:transparent; color:var(--muted); border:1px solid var(--border); }
+.btn-ghost:hover { background:var(--surface); color:var(--text); }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:#5a52e0; transform:translateY(-1px); }
+.btn-gold { background:var(--gold); color:#000; font-weight:700; }
+.btn-gold:hover { background:#e0b030; transform:translateY(-1px); }
+ 
+/* hamburger */
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:24px; height:2px; background:var(--text); border-radius:2px; transition:.3s; }
+.mobile-menu { display:none; }
+ 
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 6rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background: radial-gradient(ellipse at 60% 40%, rgba(108,99,255,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(244,197,66,0.1) 0%, transparent 50%);
+  animation: pulse 8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.7;transform:scale(1.05)} }
+ 
+.hero-content { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; position:relative; z-index:1; width:100%; }
+.hero-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.4rem 1rem; background:rgba(108,99,255,.15); border:1px solid rgba(108,99,255,.3); border-radius:50px; font-size:.8rem; color:var(--accent); margin-bottom:1.5rem; }
+.hero-badge span { width:6px; height:6px; background:var(--accent); border-radius:50%; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900; line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+h1 .highlight {
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hero p { color:var(--muted); line-height:1.7; font-size:1.05rem; margin-bottom:2rem; }
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+ 
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--accent), var(--gold)); }
+.domla-avatar { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--gold)); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 1rem; }
+.hero-card h3 { font-family:'Playfair Display',serif; font-size:1.3rem; text-align:center; margin-bottom:.3rem; }
+.hero-card p { color:var(--muted); text-align:center; font-size:.85rem; }
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem; }
+.stat { text-align:center; padding:.8rem; background:var(--surface2); border-radius:10px; }
+.stat-num { font-size:1.4rem; font-weight:700; color:var(--gold); }
+.stat-lbl { font-size:.75rem; color:var(--muted); }
+ 
+/* ── SECTIONS ── */
+section { padding: 5rem 2rem; }
+.container { max-width:1200px; margin:0 auto; }
+.section-label { font-size:.8rem; text-transform:uppercase; letter-spacing:3px; color:var(--accent); margin-bottom:.8rem; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.8rem); font-weight:900; margin-bottom:1rem; }
+.section-sub { color:var(--muted); max-width:500px; line-height:1.7; margin-bottom:3rem; }
+ 
+/* ── TABS ── */
+.tabs { display:flex; gap:.5rem; margin-bottom:2rem; flex-wrap:wrap; }
+.tab { padding:.5rem 1.2rem; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--muted); cursor:pointer; font-family:inherit; font-size:.85rem; transition:.2s; }
+.tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.tab:hover:not(.active) { background:var(--surface); color:var(--text); }
+.tab-content { display:none; }
+.tab-content.active { display:block; animation:fadeIn .3s; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+ 
+/* ── RESOURCE CARDS ── */
+.resources-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:1.5rem; }
+.resource-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:.3s;
+  cursor:pointer;
+}
+.resource-card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:0 20px 40px rgba(108,99,255,.15); }
+.resource-thumb {
+  height:160px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:3rem;
+  position:relative;
+  overflow:hidden;
+}
+.thumb-pdf { background:linear-gradient(135deg,#ff6584,#c0392b); }
+.thumb-video { background:linear-gradient(135deg,#6c63ff,#3d35b5); }
+.thumb-play-overlay {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.4);
+  opacity:0; transition:.3s;
+}
+.resource-card:hover .thumb-play-overlay { opacity:1; }
+.play-btn { width:50px;height:50px; background:rgba(255,255,255,.9); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:1.2rem; }
+.resource-body { padding:1.2rem; }
+.resource-type { font-size:.75rem; text-transform:uppercase; letter-spacing:2px; color:var(--accent); margin-bottom:.4rem; }
+.resource-title { font-weight:600; margin-bottom:.4rem; font-size:1rem; }
+.resource-meta { font-size:.8rem; color:var(--muted); display:flex; gap:1rem; }
+.resource-actions { padding:.8rem 1.2rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.badge-new { padding:.2rem .6rem; background:rgba(74,222,128,.15); border:1px solid rgba(74,222,128,.3); border-radius:50px; font-size:.7rem; color:var(--success); }
+ 
+/* ── VIDEO MODAL ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,.8); backdrop-filter:blur(10px);
+  align-items:center; justify-content:center; padding:1rem;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  width:100%; max-width:800px;
+  max-height:90vh; overflow-y:auto;
+  position:relative;
+}
+.modal-close { position:absolute; top:1rem; right:1rem; background:var(--surface2); border:none; color:var(--text); width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem; z-index:1; }
+.modal-video { width:100%; aspect-ratio:16/9; background:#000; border-radius:20px 20px 0 0; display:flex; align-items:center; justify-content:center; font-size:4rem; }
+.modal-body { padding:1.5rem; }
+.modal-title { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:.5rem; }
+.modal-desc { color:var(--muted); line-height:1.7; font-size:.9rem; }
+ 
+/* ── AI TEST ── */
+.test-section { background:var(--surface2); border-radius:24px; padding:2rem; }
+.test-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem; }
+.test-progress-bar { flex:1; max-width:300px; height:6px; background:var(--surface); border-radius:3px; }
+.test-progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--gold)); border-radius:3px; transition:width .4s; }
+.question-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.5rem;
+  margin-bottom:1.5rem;
+  animation:slideIn .4s;
+}
+@keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+.question-num { font-size:.8rem; color:var(--accent); text-transform:uppercase; letter-spacing:2px; margin-bottom:.8rem; }
+.question-text { font-size:1.05rem; font-weight:500; margin-bottom:1.5rem; line-height:1.6; }
+.options-grid { display:grid; gap:.8rem; }
+.option {
+  padding:1rem 1.2rem;
+  background:var(--surface2);
+  border:2px solid var(--border);
+  border-radius:10px;
+  cursor:pointer;
+  transition:.2s;
+  display:flex; align-items:center; gap:.8rem;
+  font-size:.95rem;
+}
+.option:hover { border-color:var(--accent); background:rgba(108,99,255,.08); }
+.option.selected { border-color:var(--accent); background:rgba(108,99,255,.15); }
+.option.correct { border-color:var(--success); background:rgba(74,222,128,.1); }
+.option.wrong { border-color:var(--danger); background:rgba(248,113,113,.1); }
+.option-letter { width:28px; height:28px; border-radius:50%; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; flex-shrink:0; }
+.test-nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+.test-score { display:none; text-align:center; padding:3rem; }
+.score-circle { width:150px; height:150px; border-radius:50%; background:conic-gradient(var(--accent) 0deg, var(--surface) 0deg); margin:0 auto 1.5rem; display:flex; align-items:center; justify-content:center; position:relative; }
+.score-inner { position:absolute; inset:10px; background:var(--surface2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:900; }
+.score-label { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:.5rem; }
+.loading-dots::after { content:'...'; animation:dots 1.5s infinite; }
+@keyframes dots { 0%{content:'.'} 33%{content:'..'} 66%{content:'...'} }
+ 
+/* ── AI GENERATING ── */
+.ai-generating {
+  display:flex; align-items:center; gap:1rem; padding:2rem;
+  background:var(--surface); border-radius:16px; border:1px solid rgba(108,99,255,.3);
+  margin-bottom:1.5rem;
+}
+.ai-spinner { width:40px; height:40px; border-radius:50%; border:3px solid var(--surface2); border-top-color:var(--accent); animation:spin 1s linear infinite; flex-shrink:0; }
+@keyframes spin { to{transform:rotate(360deg)} }
+ 
+/* ── TOPIC SELECTOR ── */
+.topic-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem; margin-bottom:2rem; }
+.topic-card {
+  padding:1.2rem;
+  background:var(--surface);
+  border:2px solid var(--border);
+  border-radius:12px;
+  cursor:pointer;
+  transition:.2s;
+  text-align:center;
+}
+.topic-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.topic-card.selected { border-color:var(--gold); background:rgba(244,197,66,.08); }
+.topic-icon { font-size:2rem; margin-bottom:.5rem; }
+.topic-name { font-size:.9rem; font-weight:600; }
+ 
+/* ── ADMIN PANEL ── */
+.admin-panel { display:none; }
+.admin-panel.open { display:block; }
+.admin-login {
+  max-width:420px; margin:0 auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2.5rem;
+}
+.admin-login h2 { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:1.5rem; text-align:center; }
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:.4rem; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:.8rem 1rem;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text);
+  font-family:inherit;
+  font-size:.9rem;
+  transition:.2s;
+  outline:none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--accent); }
+.form-group textarea { height:100px; resize:vertical; }
+.form-group input[type="file"] { padding:.6rem; }
+ 
+.admin-dashboard { display:none; }
+.admin-dashboard.active { display:block; }
+.admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem; }
+.admin-tabs { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+.admin-tab { padding:.5rem 1rem; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--muted); cursor:pointer; font-family:inherit; font-size:.85rem; transition:.2s; }
+.admin-tab.active { background:var(--gold); color:#000; border-color:var(--gold); font-weight:700; }
+.admin-content { display:none; }
+.admin-content.active { display:block; animation:fadeIn .3s; }
+ 
+.upload-zone {
+  border:2px dashed var(--border);
+  border-radius:16px;
+  padding:3rem;
+  text-align:center;
+  transition:.3s;
+  cursor:pointer;
+}
+.upload-zone:hover { border-color:var(--accent); background:rgba(108,99,255,.05); }
+.upload-icon { font-size:3rem; margin-bottom:1rem; }
+.upload-zone p { color:var(--muted); font-size:.9rem; }
+ 
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.9rem; }
+thead tr { border-bottom:2px solid var(--border); }
+th { padding:.8rem 1rem; text-align:left; color:var(--muted); font-weight:600; white-space:nowrap; }
+td { padding:.8rem 1rem; border-bottom:1px solid var(--border); }
+tr:hover td { background:var(--surface2); }
+.status-badge { padding:.2rem .7rem; border-radius:50px; font-size:.75rem; font-weight:600; }
+.status-active { background:rgba(74,222,128,.15); color:var(--success); }
+.status-pending { background:rgba(244,197,66,.15); color:var(--gold); }
+ 
+.analytics-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1.2rem; margin-bottom:2rem; }
+.analytics-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.2rem;
+}
+.analytics-num { font-size:2rem; font-weight:900; color:var(--gold); }
+.analytics-label { color:var(--muted); font-size:.85rem; }
+ 
+/* ── TOAST ── */
+.toast-container { position:fixed; bottom:2rem; right:2rem; z-index:9999; display:flex; flex-direction:column; gap:.5rem; }
+.toast {
+  padding:.8rem 1.2rem;
+  border-radius:10px;
+  font-size:.85rem;
+  font-weight:500;
+  animation:toastIn .3s;
+  max-width:300px;
+  display:flex; align-items:center; gap:.5rem;
+}
+.toast-success { background:#1a3a2a; border:1px solid var(--success); color:var(--success); }
+.toast-error { background:#3a1a1a; border:1px solid var(--danger); color:var(--danger); }
+.toast-info { background:#1a1a3a; border:1px solid var(--accent); color:var(--accent); }
+@keyframes toastIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+ 
+/* ── SAVED RESULTS ── */
+.saved-results { margin-top:2rem; }
+.saved-item {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1rem 1.2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:.8rem;
+  flex-wrap:wrap; gap:.5rem;
+}
+.saved-item-info .score-text { font-size:1.1rem; font-weight:700; }
+.saved-item-info .meta { font-size:.8rem; color:var(--muted); }
+.saved-badge { padding:.3rem .8rem; border-radius:50px; font-size:.8rem; font-weight:700; }
+ 
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  .hero-content { grid-template-columns:1fr; gap:2rem; }
+  .hero-card { display:none; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .mobile-menu.open {
+    display:flex; flex-direction:column;
+    position:fixed; top:60px; left:0; right:0;
+    background:var(--surface); padding:1.5rem; gap:1rem; z-index:999;
+    border-bottom:1px solid var(--border);
+  }
+  .mobile-menu.open a { color:var(--text); text-decoration:none; padding:.5rem 0; font-size:1rem; }
+}
+@media(max-width:600px) {
+  nav { padding:.8rem 1rem; }
+  section { padding:3rem 1rem; }
+  .stats-row { grid-template-columns:1fr 1fr; }
+  .test-header { flex-direction:column; align-items:flex-start; }
+  .test-nav { flex-direction:column; align-items:stretch; }
+  .test-nav .btn { width:100%; }
+}
+ 
+/* ── PAGE SECTIONS VISIBILITY ── */
+.page { display:none; }
+.page.active { display:block; }
+</style>
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">📚 Hisob (calculios)</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Bosh sahifa</a></li>
+    <li><a href="#" onclick="showPage('resources')">Materiallar</a></li>
+    <li><a href="#" onclick="showPage('test')">AI Test</a></li>
+    <li><a href="#" onclick="showPage('results')">Natijalar</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn btn-ghost" onclick="showPage('admin')">Admin</button>
+    <button class="btn btn-primary" onclick="showPage('test')">Test ishlash</button>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">🏠 Bosh sahifa</a>
+  <a href="#" onclick="showPage('resources');toggleMenu()">📂 Materiallar</a>
+  <a href="#" onclick="showPage('test');toggleMenu()">🤖 AI Test</a>
+  <a href="#" onclick="showPage('results');toggleMenu()">📊 Natijalar</a>
+  <a href="#" onclick="showPage('admin');toggleMenu()">⚙️ Admin</a>
+</div>
+ 
+<div class="toast-container" id="toastContainer"></div>
+ 
+<!-- ===================== HOME PAGE ===================== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge"><span></span> Onlayn ta'lim platformasi</div>
+        <h1>Hisob Fani<br><span class="highlight">Professional</span><br>darsligi</h1>
+        <p>Moliyaviy hisob, buxgalteriya, audit va iqtisodiy tahlil bo'yicha to'liq o'quv materiallari. PDF darsliklar, video ma'ruzalar va AI yordamida testlar.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" style="padding:.7rem 1.8rem;font-size:1rem" onclick="showPage('resources')">📂 Materiallarga o'tish</button>
+          <button class="btn btn-gold" style="padding:.7rem 1.8rem;font-size:1rem" onclick="showPage('test')">🤖 AI Test ishlash</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="domla-avatar">👨‍🏫</div>
+        <h3>Professor Ismoilov A.R.</h3>
+        <p>Hisob fani kafedrasi mudiri<br>Iqtisodiyot fanlari doktori</p>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">Yil tajriba</div></div>
+          <div class="stat"><div class="stat-num">42</div><div class="stat-lbl">Mavzu</div></div>
+          <div class="stat"><div class="stat-num">1200+</div><div class="stat-lbl">Talaba</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- Features -->
+  <section style="padding:3rem 2rem">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+          <div style="font-size:2.5rem;margin-bottom:1rem">📄</div>
+          <h3 style="margin-bottom:.5rem">PDF Darsliklar</h3>
+          <p style="color:var(--muted);font-size:.9rem;line-height:1.6">Barcha mavzular bo'yicha to'liq ma'ruza matnlari. Yuklab olish va onlayn o'qish imkoniyati.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+          <div style="font-size:2.5rem;margin-bottom:1rem">🎬</div>
+          <h3 style="margin-bottom:.5rem">Video Ma'ruzalar</h3>
+          <p style="color:var(--muted);font-size:.9rem;line-height:1.6">Domla tomonidan yozilgan video darslar. Istalgan vaqtda qaytib ko'rish mumkin.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+          <div style="font-size:2.5rem;margin-bottom:1rem">🤖</div>
+          <h3 style="margin-bottom:.5rem">AI Test Tizimi</h3>
+          <p style="color:var(--muted);font-size:.9rem;line-height:1.6">Mavzu bo'yicha AI avtomatik 10 ta savol yaratadi. Natijalar avtomatik saqlanadi.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+          <div style="font-size:2.5rem;margin-bottom:1rem">📊</div>
+          <h3 style="margin-bottom:.5rem">Natijalar Tahlili</h3>
+          <p style="color:var(--muted);font-size:.9rem;line-height:1.6">Har bir testingiz saqlanadi, progress ko'rsatiladi va zaif tomonlar aniqlanadi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- ===================== RESOURCES PAGE ===================== -->
+<div class="page" id="page-resources">
+  <section style="padding-top:6rem">
+    <div class="container">
+      <div class="section-label">O'quv materiallari</div>
+      <h2 class="section-title">Barcha <span style="color:var(--accent)">Resurslar</span></h2>
+      <p class="section-sub">PDF ma'ruzalar va video darslarni ko'ring, yuklab oling</p>
+ 
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,'all')">📚 Hammasi</button>
+        <button class="tab" onclick="switchTab(this,'pdf')">📄 PDF Darsliklar</button>
+        <button class="tab" onclick="switchTab(this,'video')">🎬 Video Ma'ruzalar</button>
+      </div>
+ 
+      <div class="tab-content active" id="tab-all">
+        <div class="resources-grid" id="allResources"></div>
+      </div>
+      <div class="tab-content" id="tab-pdf">
+        <div class="resources-grid" id="pdfResources"></div>
+      </div>
+      <div class="tab-content" id="tab-video">
+        <div class="resources-grid" id="videoResources"></div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-video" id="modalVideoContent">🎬</div>
+    <div class="modal-body">
+      <h3 class="modal-title" id="modalTitle">Video nomi</h3>
+      <p class="modal-desc" id="modalDesc">Video tavsifi...</p>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===================== TEST PAGE ===================== -->
+<div class="page" id="page-test">
+  <section style="padding-top:6rem">
+    <div class="container">
+      <div class="section-label">AI yordamida</div>
+      <h2 class="section-title">Mavzu bo'yicha <span style="color:var(--gold)">Test</span></h2>
+      <p class="section-sub">Mavzuni tanlang — AI 10 ta savol yaratadi va bilimingizni tekshiradi</p>
+ 
+      <!-- Topic selector -->
+      <div id="topicSelector">
+        <h3 style="margin-bottom:1rem;font-size:1.1rem">📌 Mavzuni tanlang:</h3>
+        <div class="topic-grid" id="topicGrid"></div>
+        <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <input type="text" id="customTopic" placeholder="Yoki o'z mavzuingizni kiriting..." style="flex:1;min-width:200px;padding:.8rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;outline:none">
+          <button class="btn btn-gold" style="padding:.8rem 1.5rem" onclick="startTest()">🚀 Testni boshlash</button>
+        </div>
+      </div>
+ 
+      <!-- AI Generating -->
+      <div class="ai-generating" id="aiGenerating" style="display:none">
+        <div class="ai-spinner"></div>
+        <div>
+          <div style="font-weight:600;margin-bottom:.3rem">AI savollar yaratyapti<span class="loading-dots"></span></div>
+          <div style="color:var(--muted);font-size:.85rem">Claude AI tanlangan mavzu bo'yicha 10 ta savol tayyorlamoqda</div>
+        </div>
+      </div>
+ 
+      <!-- Test container -->
+      <div class="test-section" id="testContainer" style="display:none">
+        <div class="test-header">
+          <div>
+            <div style="font-size:.85rem;color:var(--muted)" id="testTopicLabel"></div>
+            <div style="font-weight:600" id="testProgressLabel">Savol 1 / 10</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div class="test-progress-bar"><div class="test-progress-fill" id="progressFill" style="width:10%"></div></div>
+            <div style="font-size:.85rem;color:var(--gold)" id="testTimer">⏱ 0:00</div>
+          </div>
+        </div>
+ 
+        <div id="questionContainer"></div>
+ 
+        <div class="test-nav">
+          <button class="btn btn-ghost" onclick="prevQuestion()" id="prevBtn" style="display:none">← Oldingi</button>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;flex:1;justify-content:center" id="questionDots"></div>
+          <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Keyingi →</button>
+        </div>
+      </div>
+ 
+      <!-- Score -->
+      <div class="test-score" id="testScore" style="display:none">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-inner" id="scoreText">0%</div>
+        </div>
+        <div class="score-label" id="scoreLabel">Natija</div>
+        <p id="scoreDesc" style="color:var(--muted);margin-bottom:2rem;font-size:.95rem"></p>
+        <div id="wrongAnswers" style="text-align:left;margin-bottom:2rem"></div>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="retakeTest()">🔄 Qaytadan ishlash</button>
+          <button class="btn btn-gold" onclick="showPage('results')">📊 Natijalarni ko'rish</button>
+          <button class="btn btn-ghost" onclick="showPage('test')">🏠 Mavzu tanlash</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- ===================== RESULTS PAGE ===================== -->
+<div class="page" id="page-results">
+  <section style="padding-top:6rem">
+    <div class="container">
+      <div class="section-label">Mening natijalarim</div>
+      <h2 class="section-title">Test <span style="color:var(--success)">Natijalari</span></h2>
+      <p class="section-sub">Barcha ishlangan testlar avtomatik saqlanadi</p>
+      <div id="savedResultsList">
+        <div style="text-align:center;padding:3rem;color:var(--muted)">
+          <div style="font-size:3rem;margin-bottom:1rem">📭</div>
+          <div>Hali hech qanday test ishlanmagan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- ===================== ADMIN PAGE ===================== -->
+<div class="page" id="page-admin">
+  <section style="padding-top:6rem">
+    <div class="container">
+ 
+      <!-- Login -->
+      <div id="adminLoginSection">
+        <div class="admin-login">
+          <div style="text-align:center;font-size:3rem;margin-bottom:1rem">🔐</div>
+          <h2>Admin Panel</h2>
+          <p style="color:var(--muted);text-align:center;font-size:.9rem;margin-bottom:1.5rem">Faqat domla uchun</p>
+          <div class="form-group">
+            <label>Login</label>
+            <input type="text" id="adminUser" placeholder="admin" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label>Parol</label>
+            <input type="password" id="adminPass" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary" style="width:100%;padding:.8rem" onclick="adminLogin()">Kirish →</button>
+          <p style="text-align:center;margin-top:1rem;font-size:.8rem;color:var(--muted)">Talabalar kirish mumkin emas...</p>
+        </div>
+      </div>
+ 
+      <!-- Dashboard -->
+      <div id="adminDashboard" style="display:none">
+        <div class="admin-header">
+          <div>
+            <div class="section-label">Xush kelibsiz</div>
+            <h2 class="section-title" style="margin-bottom:0">Admin <span style="color:var(--gold)">Dashboard</span></h2>
+          </div>
+          <button class="btn btn-ghost" onclick="adminLogout()">Chiqish</button>
+        </div>
+ 
+        <!-- Analytics -->
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="analytics-num" id="totalPdfs">0</div>
+            <div class="analytics-label">📄 PDF Darsliklar</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-num" id="totalVideos">0</div>
+            <div class="analytics-label">🎬 Videolar</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-num" id="totalTests">0</div>
+            <div class="analytics-label">✅ Ishlangan testlar</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-num" id="avgScore">-</div>
+            <div class="analytics-label">📊 O'rtacha ball</div>
+          </div>
+        </div>
+ 
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab(this,'upload')">⬆️ Material yuklash</button>
+          <button class="admin-tab" onclick="switchAdminTab(this,'manage')">📂 Materiallar</button>
+          <button class="admin-tab" onclick="switchAdminTab(this,'testlog')">📋 Test natijalari</button>
+        </div>
+ 
+        <!-- Upload -->
+        <div class="admin-content active" id="admin-upload">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem" class="upload-grid">
+            <!-- PDF Upload -->
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+              <h3 style="margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem">📄 PDF Yuklash</h3>
+              <div class="form-group">
+                <label>Darsi nomi</label>
+                <input type="text" id="pdfTitle" placeholder="Masalan: Buxgalteriya hisobi asoslari">
+              </div>
+              <div class="form-group">
+                <label>Mavzu</label>
+                <select id="pdfTopic">
+                  <option>Moliyaviy hisob</option>
+                  <option>Buxgalteriya</option>
+                  <option>Audit</option>
+                  <option>Soliq hisobi</option>
+                  <option>Menejment hisobi</option>
+                  <option>Iqtisodiy tahlil</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tavsif</label>
+                <textarea id="pdfDesc" placeholder="Qisqacha tavsif..."></textarea>
+              </div>
+              <!-- Upload usullari -->
+              <div style="display:flex;gap:.5rem;margin-bottom:1rem">
+                <button class="tab active" id="uploadTab1" onclick="switchUploadMethod('cloudinary')" style="flex:1">☁️ Bulutga yuklash</button>
+                <button class="tab" id="uploadTab2" onclick="switchUploadMethod('url')" style="flex:1">🔗 Havola orqali</button>
+              </div>
+ 
+              <!-- Cloudinary upload -->
+              <div id="uploadMethodCloudinary">
+                <div style="background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.2);border-radius:12px;padding:1rem;margin-bottom:1rem;font-size:.85rem;line-height:1.6">
+                  <strong style="color:var(--accent)">☁️ Cloudinary — bepul bulut saqlash</strong><br>
+                  <span style="color:var(--muted)">PDF yuklanadi → barcha qurilmalarda ko'rinadi (telefon, kompyuter, planshet)</span>
+                </div>
+                <div class="upload-zone" id="cloudinaryZone" onclick="document.getElementById('pdfFile').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+                  <div class="upload-icon">📄</div>
+                  <p>PDF faylni bu yerga tashla yoki bosing</p>
+                  <p style="font-size:.75rem;margin-top:.3rem;color:var(--accent)">Maksimal: 10MB · Barcha qurilmalarda ko'rinadi</p>
+                  <input type="file" id="pdfFile" accept=".pdf,application/pdf" style="display:none" onchange="handleCloudinaryUpload(this)">
+                </div>
+                <div id="pdfUploadProgress" style="display:none;margin-top:.8rem">
+                  <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.3rem">
+                    <span id="pdfProgressLabel">Yuklanmoqda...</span>
+                    <span id="pdfProgressPct">0%</span>
+                  </div>
+                  <div style="height:6px;background:var(--surface2);border-radius:3px">
+                    <div id="pdfProgressBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:3px;transition:width .3s"></div>
+                  </div>
+                </div>
+                <div id="pdfFileInfo" style="margin-top:.8rem;display:none;padding:.8rem;background:var(--surface2);border-radius:8px;font-size:.85rem"></div>
+              </div>
+ 
+              <!-- URL orqali -->
+              <div id="uploadMethodUrl" style="display:none">
+                <div style="background:rgba(244,197,66,.08);border:1px solid rgba(244,197,66,.2);border-radius:12px;padding:1rem;margin-bottom:1rem;font-size:.85rem;line-height:1.6">
+                  <strong style="color:var(--gold)">🔗 Google Drive yoki boshqa havola</strong><br>
+                  <span style="color:var(--muted)">Google Drive → "Ulashish" → "Havola olish" → "Har kim ko'ra oladi" → havolani nusxa oling</span>
+                </div>
+                <div class="form-group">
+                  <label>PDF havolasi</label>
+                  <input type="text" id="pdfDirectUrl" placeholder="https://drive.google.com/file/d/.../view">
+                </div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:-.5rem;margin-bottom:1rem">
+                  💡 Google Drive havola: <code style="background:var(--surface2);padding:.1rem .3rem;border-radius:4px">/file/d/FILE_ID/view</code> → <code style="background:var(--surface2);padding:.1rem .3rem;border-radius:4px">/file/d/FILE_ID/preview</code> qilib o'zgartiring
+                </div>
+              </div>
+ 
+              <button class="btn btn-primary" style="width:100%;margin-top:1rem;padding:.8rem" onclick="uploadPDF()">💾 Saqlash</button>
+            </div>
+ 
+            <!-- Video Upload -->
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+              <h3 style="margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem">🎬 Video Ma'ruza</h3>
+              <div class="form-group">
+                <label>Darsi nomi</label>
+                <input type="text" id="videoTitle" placeholder="Masalan: Balans hisoboti - 1-qism">
+              </div>
+              <div class="form-group">
+                <label>Mavzu</label>
+                <select id="videoTopic">
+                  <option>Moliyaviy hisob</option>
+                  <option>Buxgalteriya</option>
+                  <option>Audit</option>
+                  <option>Soliq hisobi</option>
+                  <option>Menejment hisobi</option>
+                  <option>Iqtisodiy tahlil</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Video havolasi (YouTube/Vimeo) yoki fayl</label>
+                <input type="text" id="videoUrl" placeholder="https://youtube.com/watch?v=...">
+              </div>
+              <div class="form-group">
+                <label>Tavsif</label>
+                <textarea id="videoDesc" placeholder="Video haqida qisqacha..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Davomiyligi</label>
+                <input type="text" id="videoDuration" placeholder="Masalan: 45 daqiqa">
+              </div>
+              <button class="btn btn-primary" style="width:100%;padding:.8rem" onclick="uploadVideo()">💾 Saqlash</button>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Manage -->
+        <div class="admin-content" id="admin-manage">
+          <h3 style="margin-bottom:1.5rem">Barcha materiallar</h3>
+          <div class="table-wrap">
+            <table id="adminTable">
+              <thead><tr><th>#</th><th>Nomi</th><th>Turi</th><th>Mavzu</th><th>Status</th><th>Amal</th></tr></thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+ 
+        <!-- Test log -->
+        <div class="admin-content" id="admin-testlog">
+          <h3 style="margin-bottom:1.5rem">Test natijalari</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Mavzu</th><th>Ball</th><th>Sana</th><th>Vaqt</th></tr></thead>
+              <tbody id="testLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<script>
+// ============================================================
+//  STATE
+// ============================================================
+const STATE = {
+  resources: JSON.parse(localStorage.getItem('hisob_resources') || '[]'),
+  testResults: JSON.parse(localStorage.getItem('hisob_results') || '[]'),
+  currentPage: 'home',
+  test: {
+    questions: [],
+    current: 0,
+    answers: {},
+    topic: '',
+    startTime: null,
+    timerInterval: null,
+    elapsed: 0
+  }
+};
+ 
+// Demo resources
+if (STATE.resources.length === 0) {
+  STATE.resources = [
+    { id:1, type:'pdf', title:'Moliyaviy hisob asoslari', topic:'Moliyaviy hisob', desc:'Moliyaviy hisobotning asosiy tamoyillari, standartlar va amaliy misollar', pages:'84 bet', date:'2024-03-01', status:'active' },
+    { id:2, type:'pdf', title:'Buxgalteriya hisobi - 1-qism', topic:'Buxgalteriya', desc:'Buxgalteriya hisobining nazariy asoslari va amaliy mashqlar', pages:'120 bet', date:'2024-02-15', status:'active' },
+    { id:3, type:'video', title:'Balans hisoboti tahlili', topic:'Moliyaviy hisob', desc:'Balans hisobotini tuzish va tahlil qilish bo\'yicha to\'liq video dars', duration:'52 daqiqa', date:'2024-03-05', url:'https://www.youtube.com/embed/dQw4w9WgXcQ', status:'active' },
+    { id:4, type:'video', title:'Daromad va xarajatlar hisobi', topic:'Buxgalteriya', desc:'Daromad va xarajatlarni to\'g\'ri qayd etish usullari', duration:'38 daqiqa', date:'2024-03-08', url:'', status:'active' },
+    { id:5, type:'pdf', title:'Audit nazariyasi va amaliyoti', topic:'Audit', desc:'Ichki va tashqi audit, tekshiruv metodologiyasi', pages:'96 bet', date:'2024-01-20', status:'active' },
+    { id:6, type:'pdf', title:'Soliq hisobi va deklaratsiya', topic:'Soliq hisobi', desc:'QQS, daromad solig\'i va soliq hisobotini to\'ldirish', pages:'68 bet', date:'2024-02-01', status:'active' },
+  ];
+  saveResources();
+}
+ 
+function saveResources() { localStorage.setItem('hisob_resources', JSON.stringify(STATE.resources)); }
+function saveResults() { localStorage.setItem('hisob_results', JSON.stringify(STATE.testResults)); }
+ 
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  STATE.currentPage = name;
+  if (name === 'resources') renderResources();
+  if (name === 'results') renderResults();
+  if (name === 'admin') updateAdminStats();
+  if (name === 'test') resetTestPage();
+  window.scrollTo(0, 0);
+}
+ 
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+ 
+// ============================================================
+//  RESOURCES
+// ============================================================
+const topics = [
+  { icon:'💰', name:'Moliyaviy hisob' },
+  { icon:'📒', name:'Buxgalteriya' },
+  { icon:'🔍', name:'Audit' },
+  { icon:'🏛️', name:'Soliq hisobi' },
+  { icon:'📈', name:'Menejment hisobi' },
+  { icon:'📊', name:'Iqtisodiy tahlil' },
+];
+ 
+function renderResources() {
+  const allEl = document.getElementById('allResources');
+  const pdfEl = document.getElementById('pdfResources');
+  const vidEl = document.getElementById('videoResources');
+  allEl.innerHTML = '';
+  pdfEl.innerHTML = '';
+  vidEl.innerHTML = '';
+  STATE.resources.forEach(r => {
+    const card = buildResourceCard(r);
+    allEl.innerHTML += card;
+    if (r.type === 'pdf') pdfEl.innerHTML += card;
+    else vidEl.innerHTML += card;
+  });
+}
+ 
+function buildResourceCard(r) {
+  if (r.type === 'pdf') {
+    return `<div class="resource-card" onclick="openPDF(${r.id})">
+      <div class="resource-thumb thumb-pdf">📄
+        <div class="thumb-play-overlay"><div class="play-btn">⬇️</div></div>
+      </div>
+      <div class="resource-body">
+        <div class="resource-type">📄 PDF Darsligi</div>
+        <div class="resource-title">${r.title}</div>
+        <div class="resource-meta"><span>📌 ${r.topic}</span><span>📃 ${r.pages || ''}</span></div>
+      </div>
+      <div class="resource-actions">
+        <span class="status-badge status-active">Mavjud</span>
+        <button class="btn btn-primary" style="padding:.4rem 1rem;font-size:.8rem" onclick="event.stopPropagation();openPDF(${r.id})">Ko'rish</button>
+      </div>
+    </div>`;
+  } else {
+    return `<div class="resource-card" onclick="openVideo(${r.id})">
+      <div class="resource-thumb thumb-video">🎬
+        <div class="thumb-play-overlay"><div class="play-btn">▶️</div></div>
+      </div>
+      <div class="resource-body">
+        <div class="resource-type">🎬 Video Ma'ruza</div>
+        <div class="resource-title">${r.title}</div>
+        <div class="resource-meta"><span>📌 ${r.topic}</span><span>⏱ ${r.duration || ''}</span></div>
+      </div>
+      <div class="resource-actions">
+        <span class="status-badge status-active">Mavjud</span>
+        <button class="btn btn-primary" style="padding:.4rem 1rem;font-size:.8rem" onclick="event.stopPropagation();openVideo(${r.id})">Ko'rish</button>
+      </div>
+    </div>`;
+  }
+}
+ 
+function openVideo(id) {
+  const r = STATE.resources.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('modalTitle').textContent = r.title;
+  document.getElementById('modalDesc').textContent = r.desc;
+  const vc = document.getElementById('modalVideoContent');
+  if (r.url) {
+    vc.innerHTML = `<iframe width="100%" height="100%" src="${r.url}" frameborder="0" allowfullscreen style="border-radius:20px 20px 0 0"></iframe>`;
+  } else {
+    vc.innerHTML = `<div style="text-align:center"><div style="font-size:4rem">🎬</div><p style="color:#888;margin-top:1rem">Video fayl yuklanmagan yoki havola kiritilmagan</p></div>`;
+  }
+  document.getElementById('videoModal').classList.add('open');
+}
+ 
+function openPDF(id) {
+  const r = STATE.resources.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('modalTitle').textContent = r.title;
+  document.getElementById('modalDesc').textContent = r.desc || '';
+  const vc = document.getElementById('modalVideoContent');
+  const src = r.pdfUrl || r.pdfData || null;
+  if (src) {
+    vc.innerHTML = `<iframe src="${src}" width="100%" height="100%" style="border-radius:20px 20px 0 0;border:none" allowfullscreen></iframe>`;
+  } else {
+    vc.innerHTML = `<div style="text-align:center;padding:2rem">
+      <div style="font-size:4rem;margin-bottom:1rem">📄</div>
+      <p style="color:#aaa;margin-bottom:.5rem"><strong>${r.title}</strong></p>
+      <p style="color:#666;font-size:.85rem">PDF fayl hali yuklanmagan.<br>Admin paneldan faylni qaytadan yuklang.</p>
+    </div>`;
+  }
+  document.getElementById('videoModal').classList.add('open');
+}
+ 
+function closeModal() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('modalVideoContent').innerHTML = '🎬';
+}
+ 
+function switchTab(el, tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+ 
+// ============================================================
+//  TEST — TOPIC SELECTOR
+// ============================================================
+function resetTestPage() {
+  document.getElementById('topicSelector').style.display = 'block';
+  document.getElementById('aiGenerating').style.display = 'none';
+  document.getElementById('testContainer').style.display = 'none';
+  document.getElementById('testScore').style.display = 'none';
+  document.getElementById('customTopic').value = '';
+  renderTopicGrid();
+  clearInterval(STATE.test.timerInterval);
+}
+ 
+let selectedTopic = '';
+function renderTopicGrid() {
+  const grid = document.getElementById('topicGrid');
+  grid.innerHTML = topics.map(t => `
+    <div class="topic-card" onclick="selectTopic(this,'${t.name}')">
+      <div class="topic-icon">${t.icon}</div>
+      <div class="topic-name">${t.name}</div>
+    </div>
+  `).join('');
+}
+ 
+function selectTopic(el, name) {
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTopic = name;
+  document.getElementById('customTopic').value = '';
+}
+ 
+// ============================================================
+//  AI TEST GENERATION
+// ============================================================
+async function startTest() {
+  const custom = document.getElementById('customTopic').value.trim();
+  const topic = custom || selectedTopic;
+  if (!topic) { showToast('Iltimos, mavzu tanlang!', 'error'); return; }
+ 
+  STATE.test.topic = topic;
+  STATE.test.questions = [];
+  STATE.test.answers = {};
+  STATE.test.current = 0;
+  STATE.test.elapsed = 0;
+ 
+  document.getElementById('topicSelector').style.display = 'none';
+  document.getElementById('aiGenerating').style.display = 'flex';
+ 
+  try {
+    const prompt = `Sen hisob fani o'qituvchisissan. "${topic}" mavzusi bo'yicha 10 ta test savoli yarat.
+Faqat JSON format, boshqa hech narsa yo'q:
+{
+  "questions": [
+    {
+      "q": "Savol matni",
+      "options": ["A) ...", "B) ...", "C) ...", "D) ..."],
+      "correct": 0
+    }
+  ]
+}
+"correct" — to'g'ri javob indeksi (0=A, 1=B, 2=C, 3=D).
+Savollar o'zbek tilida bo'lsin. Hisob, buxgalteriya, moliya bo'yicha aniq va ma'lumotli bo'lsin.`;
+ 
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 2000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+ 
+    const data = await resp.json();
+    const text = data.content.map(i => i.text || '').join('');
+    const clean = text.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(clean);
+    STATE.test.questions = parsed.questions;
+    showTestUI();
+  } catch (err) {
+    console.error(err);
+    // Fallback demo questions
+    STATE.test.questions = generateFallbackQuestions(topic);
+    showTestUI();
+  }
+}
+ 
+function generateFallbackQuestions(topic) {
+  const banks = {
+    'Moliyaviy hisob': [
+      { q:'Moliyaviy hisobot qaysi standart asosida tuziladi?', options:['A) MHXS (IFRS)', 'B) ISO 9001', 'C) GOST standartlari', 'D) Mahalliy qoidalar'], correct:0 },
+      { q:'Daromadlar hisoboti qaysi ko\'rsatkichni aks ettiradi?', options:['A) Foyda va zararni', 'B) Aktivlar miqdorini', 'C) Qarz summasini', 'D) Kapital miqdorini'], correct:0 },
+      { q:'Pul oqimi hisobotining asosiy bo\'limlari nechtadan iborat?', options:['A) 3 ta', 'B) 2 ta', 'C) 4 ta', 'D) 5 ta'], correct:0 },
+      { q:'Kapital o\'zgarishlari hisoboti nima uchun kerak?', options:['A) Kapital harakatini ko\'rsatish', 'B) Soliq hisoblash', 'C) Qarz to\'lash', 'D) Xarajat nazorati'], correct:0 },
+      { q:'MHXS 1 qaysi hisobotni tartibga soladi?', options:['A) Moliyaviy hisobotni taqdim etish', 'B) Inventarni baholash', 'C) Ijaralarni hisoblash', 'D) Amortizatsiyani hisoblash'], correct:0 },
+      { q:'Brutto foyda qanday hisoblanadi?', options:['A) Daromad - Sotilgan mahsulot tannarxi', 'B) Daromad - Barcha xarajatlar', 'C) Aktiv - Passiv', 'D) Foyda - Soliq'], correct:0 },
+      { q:'Moliyaviy hisob kimga mo\'ljallangan?', options:['A) Tashqi foydalanuvchilarga', 'B) Faqat rahbariyatga', 'C) Davlat organlariga', 'D) Faqat auditorlarga'], correct:0 },
+      { q:'EPS (Aksiya boshiga foyda) qanday hisoblanadi?', options:['A) Sof foyda / Aksiyalar soni', 'B) Daromad / Xarajat', 'C) Aktiv / Passiv', 'D) Kapital / Qarz'], correct:0 },
+      { q:'Moliyaviy hisob qaysi printsip asosida yuritiladi?', options:['A) Haqiqiy hajm tamoyili', 'B) Tezkor hisob tamoyili', 'C) Taxminiy hisob', 'D) Yillik hisob'], correct:0 },
+      { q:'MHXS bo\'yicha aktivlar qanday baholanadi?', options:['A) Adolatli qiymat yoki tarixiy xarajat', 'B) Faqat bozor bahosi', 'C) Faqat sotib olish bahosi', 'D) Davlat belgilagan baho'], correct:0 },
+    ],
+    'Buxgalteriya': [
+      { q:'Ikki tomonlama yozuv tamoyili nima?', options:['A) Har bir operatsiya 2 hisobvaraqqa yoziladi', 'B) Har kuni 2 marta yoziladi', 'C) Ikkita daftar yuritiladi', 'D) Ikki xodim imzolaydi'], correct:0 },
+      { q:'Buxgalteriya balansi formulasi qaysi?', options:['A) Aktiv = Passiv + Kapital', 'B) Daromad = Xarajat + Foyda', 'C) Qarz = Aktiv - Kapital', 'D) Foyda = Daromad - Qarz'], correct:0 },
+      { q:'Bosh daftar (Главная книга) nima?', options:['A) Barcha hisobvaraqlar jamlangan registr', 'B) Kassir daftari', 'C) Soliq hisobi daftari', 'D) Xodimlar ro\'yxati'], correct:0 },
+      { q:'Jurnal-order nima?', options:['A) Buxgalteriya registri', 'B) Buyurtma blanki', 'C) Soliq hujjati', 'D) Bank ko\'chirmasi'], correct:0 },
+      { q:'Kassa operatsiyasida naqd pul olinganda qaysi hisobvaraq debet bo\'ladi?', options:['A) Kassa hisobvarag\'i', 'B) Bank hisobvarag\'i', 'C) Qarz hisobvarag\'i', 'D) Kapital hisobvarag\'i'], correct:0 },
+      { q:'Amortizatsiya ajratmalari qaysi xarajatga kiradi?', options:['A) Asosiy vositalar amortizatsiyasi', 'B) Mehnat xarajatlari', 'C) Xom ashyo xarajatlari', 'D) Soliq xarajatlari'], correct:0 },
+      { q:'Inventarizatsiya nima maqsadda o\'tkaziladi?', options:['A) Haqiqiy qoldiqlarni tekshirish', 'B) Soliq to\'lash', 'C) Xodimlarni baholash', 'D) Foyda hisoblash'], correct:0 },
+      { q:'Debitor qarz qaysi balans qismida ko\'rsatiladi?', options:['A) Joriy aktivlarda', 'B) Uzoq muddatli passivlarda', 'C) Kapitalda', 'D) Zaxiralarda'], correct:0 },
+      { q:'Xarajatlarni tan olish qachon amalga oshiriladi?', options:['A) Iqtisodiy foyda chiqib ketganda', 'B) Pul to\'langanda', 'C) Hujjat taqdim etilganda', 'D) Oy oxirida'], correct:0 },
+      { q:'Konsolidatsiya nima?', options:['A) Guruh hisobotlarini birlashtirish', 'B) Hisobni yopish', 'C) Soliq to\'lash jarayoni', 'D) Aktivlarni sotish'], correct:0 },
+    ],
+    'Audit': [
+      { q:'Audit xulosasining turlari nechtadan iborat?', options:['A) 4 ta', 'B) 2 ta', 'C) 3 ta', 'D) 5 ta'], correct:0 },
+      { q:'Ichki audit va tashqi auditning asosiy farqi nima?', options:['A) Ichki - tashkilot ichida, tashqi - mustaqil', 'B) Ichki qimmatroq, tashqi arzonroq', 'C) Tashqi majburiy, ichki ixtiyoriy', 'D) Farqi yo\'q'], correct:2 },
+      { q:'Audit dalili (аудиторское доказательство) deganda nima tushuniladi?', options:['A) Xulosani asoslaydigan ma\'lumotlar', 'B) Auditorning imzosi', 'C) Soliq hujjatlari', 'D) Bank ko\'chirmasi'], correct:0 },
+      { q:'Auditor mustaqillik tamoyili nimani talab qiladi?', options:['A) Mijozdan manfaatdor bo\'lmaslikni', 'B) Alohida ofisda ishlashni', 'C) Faqat yirik kompaniyalarni tekshirishni', 'D) Davlat ruxsatini olishni'], correct:0 },
+      { q:'ISA (Xalqaro Audit Standartlari) nima?', options:['A) Audit o\'tkazish qoidalari', 'B) Soliq to\'lash qoidalari', 'C) Buxgalteriya standartlari', 'D) Bank qoidalari'], correct:0 },
+      { q:'Audit xavfi (audit risk) nimadan iborat?', options:['A) Noto\'g\'ri xulosa berish xavfi', 'B) Kompaniya bankrotligi xavfi', 'C) Soliq jarimalari xavfi', 'D) Ma\'lumot yo\'qolishi xavfi'], correct:0 },
+      { q:'Moddiylik (materiality) tushunchasi auditda nima?', options:['A) Xatoning hisobotga ta\'sir darajasi', 'B) Aktivlar umumiy miqdori', 'C) Audit muddati', 'D) Auditor maoshi'], correct:0 },
+      { q:'Qaysi hujjat audit xulosasini rasmiylashtiradi?', options:['A) Auditorlik xulosasi (аудиторское заключение)', 'B) Shartnoma', 'C) Hisobot', 'D) Dalolatnoma'], correct:0 },
+      { q:'Tizimli audit yondashuvi nimani o\'z ichiga oladi?', options:['A) Nazorat tizimini baholashni', 'B) Faqat kassa tekshirishni', 'C) Xodimlarni so\'rash', 'D) Balansni ko\'rib chiqish'], correct:0 },
+      { q:'Auditor siri (аудиторская тайна) nima?', options:['A) Mijoz ma\'lumotlarini sir saqlash', 'B) Auditor identifikatsiyasi', 'C) Hisob raqami', 'D) Ish haqi miqdori'], correct:0 },
+    ],
+    'Soliq hisobi': [
+      { q:'QQS stavkasi O\'zbekistonda necha foiz?', options:['A) 12%', 'B) 18%', 'C) 10%', 'D) 20%'], correct:0 },
+      { q:'Soliq bazasi nima?', options:['A) Soliq hisoblanadigan miqdor', 'B) Soliq to\'lovchi nomi', 'C) Soliq stavkasi', 'D) Soliq organi'], correct:0 },
+      { q:'Daromad solig\'i bo\'yicha deklaratsiya qachon topshiriladi?', options:['A) Yilning 1-aprelgacha', 'B) Har oyda', 'C) Har chorakda', 'D) 2 yilda bir marta'], correct:0 },
+      { q:'Soliq chegirmasi nima?', options:['A) Soliq bazasini kamaytiruvchi miqdor', 'B) Soliq jarima', 'C) Soliq to\'lov muddati', 'D) Soliq turi'], correct:0 },
+      { q:'Transfer narxlash qaysi soliq masalasiga tegishli?', options:['A) Bog\'liq tomonlar o\'rtasidagi operatsiyalar', 'B) Import-eksport operatsiyalari', 'C) Kassa operatsiyalari', 'D) Mehnat haqi'], correct:0 },
+      { q:'Qo\'shilgan qiymat solig\'ini kim to\'laydi?', options:['A) Yakuniy iste\'molchi', 'B) Ishlab chiqaruvchi', 'C) Davlat', 'D) Bank'], correct:0 },
+      { q:'Soliq imtiyozi nima?', options:['A) Soliq to\'lashdan ozod qilish yoki kamaytirish', 'B) Soliq jarima', 'C) Qo\'shimcha soliq', 'D) Soliq tekshiruvi'], correct:0 },
+      { q:'Yagona ijtimoiy to\'lov (YaIT) nima?', options:['A) Ish haqidan ushlanuvchi ijtimoiy to\'lov', 'B) Yillik ixtiyoriy to\'lov', 'C) Yagona import tarifi', 'D) Yillik audit to\'lovi'], correct:0 },
+      { q:'Soliq devori (налоговый щит) deganda nima tushuniladi?', options:['A) Soliq xarajatlaridan tejash', 'B) Soliqdan qochish', 'C) Soliq hisobi dasturi', 'D) Soliq organining qarorlari'], correct:0 },
+      { q:'Aktsiz solig\'i qaysi tovarlarga qo\'llaniladi?', options:['A) Spirtli ichimliklar, tamaki, yoqilg\'i', 'B) Barcha tovarlar', 'C) Faqat import tovarlar', 'D) Oziq-ovqat mahsulotlari'], correct:0 },
+    ],
+    'Menejment hisobi': [
+      { q:'Menejment hisobining asosiy maqsadi nima?', options:['A) Ichki qarorlar uchun ma\'lumot berish', 'B) Soliq to\'lash', 'C) Tashqi hisobot tuzish', 'D) Davlatga hisobot berish'], correct:0 },
+      { q:'Tannarx (себестоимость) nimadan iborat?', options:['A) To\'g\'ri va bilvosita xarajatlardan', 'B) Faqat xom ashyo xarajatlaridan', 'C) Faqat mehnat xarajatlaridan', 'D) Faqat kommunal xarajatlardan'], correct:0 },
+      { q:'CVP tahlili (Cost-Volume-Profit) nima?', options:['A) Xarajat-hajm-foyda munosabati', 'B) Kapital-valyuta-bozor tahlili', 'C) Mijozlar-mahsulot-reja tahlili', 'D) Hisob-varaqa-prognoz'], correct:0 },
+      { q:'Byudjet nima?', options:['A) Rejalashtirilgan moliyaviy reja', 'B) Xarajatlar jurnali', 'C) Foyda hisoboti', 'D) Soliq deklaratsiyasi'], correct:0 },
+      { q:'Marg\'inal foyda (маржинальная прибыль) qanday hisoblanadi?', options:['A) Daromad - O\'zgaruvchan xarajatlar', 'B) Daromad - Barcha xarajatlar', 'C) Foyda + Soliq', 'D) Aktiv - Passiv'], correct:0 },
+      { q:'Balans nuqtasi (break-even) nima?', options:['A) Foyda ham zarar ham bo\'lmagan nuqta', 'B) Maksimal foyda nuqtasi', 'C) Minimal xarajat nuqtasi', 'D) Kapital qo\'yilma nuqtasi'], correct:0 },
+      { q:'ABC tahlili menejment hisobida nima uchun ishlatiladi?', options:['A) Xarajatlarni kategoriyalash', 'B) Ishchilarni baholash', 'C) Moliyaviy hisobot tuzish', 'D) Soliq hisoblash'], correct:0 },
+      { q:'KPI (Key Performance Indicator) nima?', options:['A) Asosiy samaradorlik ko\'rsatkichi', 'B) Kompaniya identifikatsiya raqami', 'C) Kapital yatirish indeksi', 'D) Xarajat prognozi indeksi'], correct:0 },
+      { q:'Standart xarajat usuli nima?', options:['A) Rejalashtirilgan xarajatni haqiqiy bilan taqqoslash', 'B) O\'tgan yil xarajatlarini ko\'chirish', 'C) Faqat to\'g\'ri xarajatlarni hisoblash', 'D) Davlat belgilagan norma'], correct:0 },
+      { q:'Investitsiyaning qaytim muddati (payback period) nima?', options:['A) Investitsiya qaytib keladigan vaqt', 'B) Kredit muddati', 'C) Ishlab chiqarish sikli', 'D) Soliq to\'lash muddati'], correct:0 },
+    ],
+    'Iqtisodiy tahlil': [
+      { q:'Likvidlik koeffitsienti nima ko\'rsatadi?', options:['A) Qisqa muddatli majburiyatlarni qoplash qobiliyatini', 'B) Kompaniya foydasini', 'C) Bozor ulushini', 'D) Xodimlar sonini'], correct:0 },
+      { q:'ROE (Return on Equity) nima?', options:['A) Kapital rentabelligi', 'B) Aktivlar rentabelligi', 'C) Sotishlar rentabelligi', 'D) Investitsiya rentabelligi'], correct:0 },
+      { q:'Moliyaviy leverage (qo\'shimcha dastaк) nima?', options:['A) Qarz kapitalining ulushi', 'B) Kompaniya hajmi', 'C) Foyda miqdori', 'D) Xodimlar soni'], correct:0 },
+      { q:'EBITDA nima?', options:['A) Foiz, soliq, amortizatsiyagacha foyda', 'B) Yillik daromad', 'C) Umumiy aktivlar', 'D) Kapital miqdori'], correct:0 },
+      { q:'Gorizontal tahlil nima?', options:['A) Ko\'rsatkichlarni davr bo\'yicha taqqoslash', 'B) Kompaniyalar o\'rtasida taqqoslash', 'C) Tarmoq o\'rtachasi bilan taqqoslash', 'D) Mahsulotlar taqqoslamasi'], correct:0 },
+      { q:'Vertikal tahlil nima?', options:['A) Ko\'rsatkichlarning umumiy summadagi ulushi', 'B) Ko\'rsatkichlarni yil bo\'yicha taqqoslash', 'C) Boshqa kompaniyalar bilan solishtirish', 'D) Narxlar tahlilit'], correct:0 },
+      { q:'Debitor qarz aylanuvchanligi nima ko\'rsatadi?', options:['A) Qarzlar qanchalik tez undirilishini', 'B) Kompaniya foydasi o\'sishini', 'C) Inventar miqdorini', 'D) Kapital o\'sishini'], correct:0 },
+      { q:'Tovar-moddiy zaxiralar aylanuvchanligi nima?', options:['A) Zaxiralar qanchalik tez sotilishini', 'B) Xom ashyo narxini', 'C) Ishlab chiqarish hajmini', 'D) Eksport miqdorini'], correct:0 },
+      { q:'P/E koeffitsienti (Price/Earnings) nima uchun ishlatiladi?', options:['A) Aksiya qiymatini baholash', 'B) Soliq hisoblash', 'C) Xarajatlarni nazorat qilish', 'D) Kapital tuzilmasini aniqlash'], correct:0 },
+      { q:'Diskontlash nima?', options:['A) Kelajakdagi pulni bugungi qiymatga keltirish', 'B) Narxni kamaytirish', 'C) Soliq imtiyozi', 'D) Bank foizini hisoblash'], correct:0 },
+    ],
+  };
+ 
+  // Topic-specific yoki umumiy savollar
+  const topicKey = Object.keys(banks).find(k => topic.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(topic.toLowerCase()));
+  if (topicKey && banks[topicKey]) {
+    // Tasodifiy tartibda 10 ta savol
+    const qs = [...banks[topicKey]];
+    for (let i = qs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [qs[i], qs[j]] = [qs[j], qs[i]];
+    }
+    return qs.slice(0, 10);
+  }
+ 
+  // Umumiy savollar (mavzu topilmasa)
+  return [
+    { q:`"${topic}" bo\'yicha: Moliyaviy hisob standartlari qaysi organ tomonidan belgilanadi?`, options:['A) IASB (Xalqaro hisob standartlari kengashi)', 'B) IMF', 'C) Jahon banki', 'D) BMT'], correct:0 },
+    { q:'Buxgalteriya balansining asosiy formula qaysi?', options:['A) Aktiv = Passiv + Kapital', 'B) Daromad = Xarajat', 'C) Qarz = Aktiv', 'D) Foyda = Kapital'], correct:0 },
+    { q:'Ikki tomonlama yozuv qoidasida nechta hisob muomalaga kiradi?', options:['A) Doimo 2 ta', 'B) 1 ta', 'C) 3 ta', 'D) 4 ta'], correct:0 },
+    { q:'Amortizatsiya qaysi aktivlarga hisoblanadi?', options:['A) Asosiy vositalarga', 'B) Naqd pulga', 'C) Debitor qarzga', 'D) Inventarga'], correct:0 },
+    { q:'Sof foyda qanday hisoblanadi?', options:['A) Daromad minus barcha xarajatlar va soliqlar', 'B) Daromad minus xarajat', 'C) Daromad plus kapital', 'D) Aktiv minus passiv'], correct:0 },
+    { q:'QQS kredit usuli nima?', options:['A) To\'langan QQS ni hisobga olish', 'B) QQS ni keyinga qoldirish', 'C) QQS dan ozod bo\'lish', 'D) QQS ni bo\'lib to\'lash'], correct:0 },
+    { q:'Debitor qarz qaysi balans qismida ko\'rsatiladi?', options:['A) Joriy aktivlar', 'B) Uzoq muddatli aktivlar', 'C) Kapital', 'D) Majburiyatlar'], correct:0 },
+    { q:'Audit mustaqillik printsipiga ko\'ra auditor nima qila olmaydi?', options:['A) Mijoz kompaniyasi aksiyasini sotib olish', 'B) Hisobot o\'qish', 'C) Dalolatnoma yozish', 'D) Xulosa berish'], correct:0 },
+    { q:'Moliyaviy leveraj yuqori bo\'lsa nima bo\'ladi?', options:['A) Qarz ulushi ko\'payadi, xavf oshadi', 'B) Foyda kamayadi', 'C) Soliq ko\'payadi', 'D) Xodimlar soni oshadi'], correct:0 },
+    { q:'ROA (Return on Assets) formulasi qaysi?', options:['A) Sof foyda / Jami aktivlar', 'B) Daromad / Kapital', 'C) Foyda / Qarz', 'D) Aktiv / Passiv'], correct:0 },
+  ];
+}
+ 
+function showTestUI() {
+  document.getElementById('aiGenerating').style.display = 'none';
+  document.getElementById('testContainer').style.display = 'block';
+  document.getElementById('testTopicLabel').textContent = '📌 Mavzu: ' + STATE.test.topic;
+  STATE.test.startTime = Date.now();
+  startTimer();
+  renderQuestion();
+}
+ 
+// ============================================================
+//  TEST UI
+// ============================================================
+function renderQuestion() {
+  const { questions, current, answers } = STATE.test;
+  const q = questions[current];
+  const total = questions.length;
+ 
+  document.getElementById('testProgressLabel').textContent = `Savol ${current+1} / ${total}`;
+  document.getElementById('progressFill').style.width = ((current+1)/total*100) + '%';
+  document.getElementById('prevBtn').style.display = current > 0 ? '' : 'none';
+  document.getElementById('nextBtn').textContent = current === total-1 ? '✅ Yakunlash' : 'Keyingi →';
+ 
+  // dots
+  const dots = document.getElementById('questionDots');
+  dots.innerHTML = questions.map((_,i) => {
+    let bg = i === current ? 'var(--accent)' : (answers[i] !== undefined ? 'var(--success)' : 'var(--surface2)');
+    return `<div onclick="jumpTo(${i})" style="width:28px;height:28px;border-radius:50%;background:${bg};cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;border:2px solid ${i===current?'var(--accent)':'transparent'};transition:.2s">${i+1}</div>`;
+  }).join('');
+ 
+  const container = document.getElementById('questionContainer');
+  container.innerHTML = `
+    <div class="question-card">
+      <div class="question-num">Savol ${current+1}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options-grid">
+        ${q.options.map((opt, i) => `
+          <div class="option ${answers[current] === i ? 'selected' : ''}" onclick="selectAnswer(${i})">
+            <div class="option-letter">${['A','B','C','D'][i]}</div>
+            <div>${opt}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+ 
+function selectAnswer(idx) {
+  STATE.test.answers[STATE.test.current] = idx;
+  renderQuestion();
+}
+ 
+function nextQuestion() {
+  const { questions, current } = STATE.test;
+  if (current === questions.length - 1) {
+    finishTest();
+  } else {
+    STATE.test.current++;
+    renderQuestion();
+  }
+}
+ 
+function prevQuestion() {
+  if (STATE.test.current > 0) {
+    STATE.test.current--;
+    renderQuestion();
+  }
+}
+ 
+function jumpTo(i) {
+  STATE.test.current = i;
+  renderQuestion();
+}
+ 
+function startTimer() {
+  clearInterval(STATE.test.timerInterval);
+  STATE.test.timerInterval = setInterval(() => {
+    STATE.test.elapsed = Math.floor((Date.now() - STATE.test.startTime) / 1000);
+    const m = Math.floor(STATE.test.elapsed / 60);
+    const s = STATE.test.elapsed % 60;
+    document.getElementById('testTimer').textContent = `⏱ ${m}:${s.toString().padStart(2,'0')}`;
+  }, 1000);
+}
+ 
+// ============================================================
+//  FINISH TEST
+// ============================================================
+function finishTest() {
+  clearInterval(STATE.test.timerInterval);
+  const { questions, answers, topic, elapsed } = STATE.test;
+  let correct = 0;
+  questions.forEach((q, i) => { if (answers[i] === q.correct) correct++; });
+  const pct = Math.round(correct / questions.length * 100);
+ 
+  // Save result
+  const result = {
+    id: Date.now(),
+    topic,
+    score: pct,
+    correct,
+    total: questions.length,
+    elapsed,
+    date: new Date().toLocaleDateString('uz-UZ'),
+    time: new Date().toLocaleTimeString('uz-UZ', { hour:'2-digit', minute:'2-digit' })
+  };
+  STATE.testResults.unshift(result);
+  saveResults();
+  showToast('✅ Natija avtomatik saqlandi!', 'success');
+ 
+  // Show score
+  document.getElementById('testContainer').style.display = 'none';
+  document.getElementById('testScore').style.display = 'block';
+  document.getElementById('scoreText').textContent = pct + '%';
+ 
+  const deg = pct / 100 * 360;
+  const color = pct >= 70 ? 'var(--success)' : pct >= 50 ? 'var(--gold)' : 'var(--danger)';
+  document.getElementById('scoreCircle').style.background = `conic-gradient(${color} ${deg}deg, var(--surface) ${deg}deg)`;
+ 
+  let label, desc;
+  if (pct >= 90) { label = '🏆 Ajoyib!'; desc = `${correct} ta to'g'ri javob. Siz bu mavzuni mukammal bilasiz!`; }
+  else if (pct >= 70) { label = '✅ Yaxshi!'; desc = `${correct} ta to'g'ri javob. Bilimingiz yaxshi, bir oz mustahkamlash kerak.`; }
+  else if (pct >= 50) { label = '📖 O\'rta daraja'; desc = `${correct} ta to'g'ri javob. Mavzuni qayta o'qib chiqing.`; }
+  else { label = '❌ Qayta o\'qing'; desc = `${correct} ta to'g'ri javob. Mavzuni chuqurroq o'rganish kerak.`; }
+ 
+  document.getElementById('scoreLabel').textContent = label;
+  document.getElementById('scoreDesc').textContent = desc + ` (Vaqt: ${Math.floor(elapsed/60)}:${(elapsed%60).toString().padStart(2,'0')})`;
+ 
+  // Wrong answers
+  const wrong = questions.map((q,i) => ({ q, i, selected: answers[i] })).filter(x => x.selected !== x.q.correct);
+  if (wrong.length > 0) {
+    document.getElementById('wrongAnswers').innerHTML = `
+      <div style="margin-bottom:1rem;font-weight:600;color:var(--danger)">❌ Noto'g'ri javoblar (${wrong.length} ta):</div>
+      ${wrong.map(w => `
+        <div style="background:var(--surface);border:1px solid rgba(248,113,113,.2);border-radius:10px;padding:1rem;margin-bottom:.8rem;font-size:.9rem">
+          <div style="margin-bottom:.5rem"><strong>Savol:</strong> ${w.q.q}</div>
+          <div style="color:var(--danger)">❌ Siz: ${w.selected !== undefined ? w.q.options[w.selected] : 'Javob berilmadi'}</div>
+          <div style="color:var(--success)">✅ To'g'ri: ${w.q.options[w.q.correct]}</div>
+        </div>`).join('')}`;
+  }
+}
+ 
+function retakeTest() {
+  document.getElementById('testScore').style.display = 'none';
+  STATE.test.answers = {};
+  STATE.test.current = 0;
+  STATE.test.elapsed = 0;
+  STATE.test.startTime = Date.now();
+  startTimer();
+  document.getElementById('testContainer').style.display = 'block';
+  renderQuestion();
+}
+ 
+// ============================================================
+//  RESULTS PAGE
+// ============================================================
+function renderResults() {
+  const el = document.getElementById('savedResultsList');
+  if (STATE.testResults.length === 0) {
+    el.innerHTML = `<div style="text-align:center;padding:3rem;color:var(--muted)"><div style="font-size:3rem;margin-bottom:1rem">📭</div><div>Hali hech qanday test ishlanmagan</div></div>`;
+    return;
+  }
+  el.innerHTML = STATE.testResults.map((r, i) => {
+    const color = r.score >= 70 ? 'var(--success)' : r.score >= 50 ? 'var(--gold)' : 'var(--danger)';
+    const m = Math.floor(r.elapsed/60);
+    const s = (r.elapsed%60).toString().padStart(2,'0');
+    return `<div class="saved-item">
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div style="width:50px;height:50px;border-radius:50%;background:conic-gradient(${color} ${r.score*3.6}deg, var(--surface) 0deg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem">${r.score}%</div>
+        <div>
+          <div style="font-weight:600">${r.topic}</div>
+          <div style="font-size:.8rem;color:var(--muted)">${r.correct}/${r.total} to'g'ri · ${r.date} · ${r.time} · ⏱${m}:${s}</div>
+        </div>
+      </div>
+      <span class="saved-badge" style="background:${r.score>=70?'rgba(74,222,128,.15)':'rgba(248,113,113,.15)'};color:${color}">${r.score >= 70 ? '✅ O\'tdi' : '❌ O\'tmadi'}</span>
+    </div>`;
+  }).join('');
+}
+ 
+// ============================================================
+//  ADMIN
+// ============================================================
+function adminLogin() {
+  const u = document.getElementById('adminUser').value;
+  const p = document.getElementById('adminPass').value;
+  if (u === 'admin' && p === 'admin123') {
+    document.getElementById('adminLoginSection').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'block';
+    updateAdminStats();
+    renderAdminTable();
+    renderTestLog();
+    showToast('✅ Xush kelibsiz, Domla!', 'success');
+  } else {
+    showToast('❌ Login yoki parol noto\'g\'ri!', 'error');
+  }
+}
+ 
+function adminLogout() {
+  document.getElementById('adminLoginSection').style.display = 'block';
+  document.getElementById('adminDashboard').style.display = 'none';
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+}
+ 
+function updateAdminStats() {
+  const pdfs = STATE.resources.filter(r => r.type === 'pdf').length;
+  const vids = STATE.resources.filter(r => r.type === 'video').length;
+  const total = STATE.testResults.length;
+  const avg = total ? Math.round(STATE.testResults.reduce((s,r) => s+r.score, 0)/total) : '-';
+  document.getElementById('totalPdfs').textContent = pdfs;
+  document.getElementById('totalVideos').textContent = vids;
+  document.getElementById('totalTests').textContent = total;
+  document.getElementById('avgScore').textContent = avg + (total ? '%' : '');
+}
+ 
+function switchAdminTab(el, tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('admin-' + tab).classList.add('active');
+}
+ 
+// ============================================================
+//  UPLOAD METHOD SWITCH
+// ============================================================
+function switchUploadMethod(method) {
+  document.getElementById('uploadMethodCloudinary').style.display = method === 'cloudinary' ? 'block' : 'none';
+  document.getElementById('uploadMethodUrl').style.display = method === 'url' ? 'block' : 'none';
+  document.getElementById('uploadTab1').classList.toggle('active', method === 'cloudinary');
+  document.getElementById('uploadTab2').classList.toggle('active', method === 'url');
+  window._uploadMethod = method;
+}
+window._uploadMethod = 'cloudinary';
+ 
+function handleDrop(e) {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (file && file.type === 'application/pdf') {
+    const fakeInput = { files: [file] };
+    handleCloudinaryUpload(fakeInput);
+  } else {
+    showToast('❌ Faqat PDF fayl qabul qilinadi', 'error');
+  }
+}
+ 
+// ============================================================
+//  CLOUDINARY UPLOAD
+// ============================================================
+async function handleCloudinaryUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.type !== 'application/pdf' && !file.name.endsWith('.pdf')) {
+    showToast('❌ Faqat PDF fayl yuklang!', 'error'); return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    showToast('❌ Fayl 10MB dan kichik bo\'lishi kerak!', 'error'); return;
+  }
+ 
+  const info = document.getElementById('pdfFileInfo');
+  const progress = document.getElementById('pdfUploadProgress');
+  const progressBar = document.getElementById('pdfProgressBar');
+  const progressPct = document.getElementById('pdfProgressPct');
+  const progressLabel = document.getElementById('pdfProgressLabel');
+  const zone = document.getElementById('cloudinaryZone');
+ 
+  info.style.display = 'none';
+  progress.style.display = 'block';
+  zone.style.pointerEvents = 'none';
+  zone.style.opacity = '0.6';
+  progressLabel.textContent = 'Bulutga yuklanmoqda...';
+  progressBar.style.width = '0%';
+  progressPct.textContent = '0%';
+ 
+  // Cloudinary unsigned upload (bepul preset)
+  const CLOUD_NAME = 'democloud';   // ← Cloudinary cloud name
+  const UPLOAD_PRESET = 'ml_default'; // ← unsigned preset
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', UPLOAD_PRESET);
+  formData.append('resource_type', 'raw');
+ 
+  try {
+    // XHR orqali progress ko'rish
+    const url = await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/raw/upload`);
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round(e.loaded / e.total * 100);
+          progressBar.style.width = pct + '%';
+          progressPct.textContent = pct + '%';
+          progressLabel.textContent = pct < 100 ? 'Yuklanmoqda...' : 'Tayyor!';
+        }
+      };
+      xhr.onload = () => {
+        if (xhr.status === 200) {
+          const data = JSON.parse(xhr.responseText);
+          resolve(data.secure_url);
+        } else {
+          reject(new Error('Cloudinary xato: ' + xhr.status));
+        }
+      };
+      xhr.onerror = () => reject(new Error('Tarmoq xatosi'));
+      xhr.send(formData);
+    });
+ 
+    window._pending_pdf_url = url;
+    window._pending_pdf_name = file.name;
+    progress.style.display = 'none';
+    zone.style.pointerEvents = '';
+    zone.style.opacity = '1';
+    info.style.display = 'block';
+    info.innerHTML = `✅ <strong>${file.name}</strong> — bulutga yuklandi! Barcha qurilmalarda ko'rinadi. 🌐`;
+    showToast('✅ PDF bulutga yuklandi!', 'success');
+ 
+  } catch (err) {
+    // Cloudinary ishlamasa — Google Drive yoki boshqa yo'lni taklif qil
+    progress.style.display = 'none';
+    zone.style.pointerEvents = '';
+    zone.style.opacity = '1';
+    info.style.display = 'block';
+    info.innerHTML = `⚠️ Bulutga yuklashda xato. <button onclick="switchUploadMethod('url')" style="background:var(--accent);color:#fff;border:none;padding:.2rem .6rem;border-radius:4px;cursor:pointer;font-size:.8rem">🔗 Havola usulini sinab ko'ring</button>`;
+ 
+    // Base64 fallback sifatida saqlash (faqat shu qurilmada)
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      window._pending_pdf_data = e.target.result;
+      window._pending_pdf_name = file.name;
+      window._pending_pdf_url = null;
+    };
+    reader.readAsDataURL(file);
+  }
+}
+ 
+function uploadPDF() {
+  const title = document.getElementById('pdfTitle').value.trim();
+  const topic = document.getElementById('pdfTopic').value;
+  const desc = document.getElementById('pdfDesc').value.trim();
+  if (!title) { showToast('Darsi nomini kiriting!', 'error'); return; }
+ 
+  let pdfUrl = null;
+  let pdfData = null;
+  let fileName = '';
+ 
+  if (window._uploadMethod === 'url') {
+    // Google Drive / boshqa URL
+    let rawUrl = (document.getElementById('pdfDirectUrl').value || '').trim();
+    if (!rawUrl) { showToast('PDF havolasini kiriting!', 'error'); return; }
+    // Google Drive /view → /preview
+    rawUrl = rawUrl.replace('/view?usp=sharing', '/preview').replace('/view', '/preview');
+    pdfUrl = rawUrl;
+    fileName = 'Google Drive PDF';
+  } else {
+    // Cloudinary URL
+    if (window._pending_pdf_url) {
+      pdfUrl = window._pending_pdf_url;
+      fileName = window._pending_pdf_name || 'PDF';
+    } else if (window._pending_pdf_data) {
+      // fallback base64
+      pdfData = window._pending_pdf_data;
+      fileName = window._pending_pdf_name || 'PDF';
+    } else {
+      showToast('Iltimos, avval PDF faylni yuklang!', 'error'); return;
+    }
+  }
+ 
+  const newPdf = {
+    id: Date.now(), type:'pdf', title, topic, desc,
+    pages: fileName,
+    date: new Date().toLocaleDateString('uz-UZ'),
+    status: 'active',
+    pdfUrl: pdfUrl,
+    pdfData: pdfData
+  };
+  STATE.resources.unshift(newPdf);
+  saveResources();
+  updateAdminStats();
+  renderAdminTable();
+ 
+  // Reset
+  document.getElementById('pdfTitle').value = '';
+  document.getElementById('pdfDesc').value = '';
+  document.getElementById('pdfFileInfo').style.display = 'none';
+  if (document.getElementById('pdfFile')) document.getElementById('pdfFile').value = '';
+  if (document.getElementById('pdfDirectUrl')) document.getElementById('pdfDirectUrl').value = '';
+  window._pending_pdf_url = null;
+  window._pending_pdf_data = null;
+  window._pending_pdf_name = '';
+ 
+  showToast('📄 PDF muvaffaqiyatli saqlandi! Barcha qurilmalarda ko\'rinadi ✅', 'success');
+}
+ 
+function uploadVideo() {
+  const title = document.getElementById('videoTitle').value.trim();
+  const topic = document.getElementById('videoTopic').value;
+  const url = document.getElementById('videoUrl').value.trim();
+  const desc = document.getElementById('videoDesc').value.trim();
+  const duration = document.getElementById('videoDuration').value.trim();
+  if (!title) { showToast('Video nomini kiriting!', 'error'); return; }
+  const ytMatch = url.match(/(?:v=|youtu\.be\/)([^&\s]+)/);
+  const embedUrl = ytMatch ? `https://www.youtube.com/embed/${ytMatch[1]}` : url;
+  const newVid = { id: Date.now(), type:'video', title, topic, desc, duration, date: new Date().toLocaleDateString('uz-UZ'), url: embedUrl, status:'active' };
+  STATE.resources.unshift(newVid);
+  saveResources();
+  updateAdminStats();
+  renderAdminTable();
+  document.getElementById('videoTitle').value = '';
+  document.getElementById('videoUrl').value = '';
+  document.getElementById('videoDesc').value = '';
+  document.getElementById('videoDuration').value = '';
+  showToast('🎬 Video muvaffaqiyatli saqlandi!', 'success');
+}
+ 
+function renderAdminTable() {
+  const tbody = document.getElementById('adminTableBody');
+  tbody.innerHTML = STATE.resources.map((r, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${r.title}</td>
+      <td>${r.type === 'pdf' ? '📄 PDF' : '🎬 Video'}</td>
+      <td>${r.topic}</td>
+      <td><span class="status-badge status-active">Faol</span></td>
+      <td><button class="btn btn-ghost" style="padding:.3rem .7rem;font-size:.8rem;color:var(--danger)" onclick="deleteResource(${r.id})">🗑️</button></td>
+    </tr>`).join('');
+}
+ 
+function deleteResource(id) {
+  STATE.resources = STATE.resources.filter(r => r.id !== id);
+  saveResources();
+  renderAdminTable();
+  updateAdminStats();
+  showToast('🗑️ Material o\'chirildi', 'info');
+}
+ 
+function renderTestLog() {
+  const tbody = document.getElementById('testLogBody');
+  if (STATE.testResults.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:2rem">Hali test ishlangan emas</td></tr>';
+    return;
+  }
+  tbody.innerHTML = STATE.testResults.map((r, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${r.topic}</td>
+      <td style="color:${r.score>=70?'var(--success)':'var(--danger)'};font-weight:700">${r.score}% (${r.correct}/${r.total})</td>
+      <td>${r.date}</td>
+      <td>${r.time}</td>
+    </tr>`).join('');
+}
+ 
+// ============================================================
+//  TOAST
+// ============================================================
+function showToast(msg, type='info') {
+  const container = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.innerHTML = msg;
+  container.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateX(20px)'; t.style.transition='.3s'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+ 
+// ============================================================
+//  INIT
+// ============================================================
+window.addEventListener('click', e => {
+  if (e.target === document.getElementById('videoModal')) closeModal();
+});
+ 
+// Responsive upload grid
+function checkGrid() {
+  const grid = document.querySelector('.upload-grid');
+  if (!grid) return;
+  if (window.innerWidth < 700) grid.style.gridTemplateColumns = '1fr';
+  else grid.style.gridTemplateColumns = '1fr 1fr';
+}
+window.addEventListener('resize', checkGrid);
+checkGrid();
+</script>
+</body>
+</html>
